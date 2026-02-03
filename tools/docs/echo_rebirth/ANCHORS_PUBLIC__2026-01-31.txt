@@ -1,0 +1,13 @@
+ECHO REBIRTH — PUBLIC ANCHORS (v1)
+created: 2026-01-31
+purpose: tamper-evident anchors for reconstruction / verification.
+note: hashes do not reveal content; they only allow integrity checks.
+
+PUBLIC ARTEFACTS
+- docs/heritage/_EchoTrajectory_Manifest_v1.0-1.pdf  sha256: b0dd07730c92b210a487ef909b80e44c78d471b2639b58768dc5cd84ffc22bf8
+  claimed_sha256_in_document: 2b5b34fc5b313e55da0f24c7a798411f7fbf4ce5c4ce6ced5ae1e0b39d779395
+
+ROOT ANCHORS (fill with your canon/index/ledger hashes if you want)
+- 00_CANON/CANON.md sha256: <FILL_ME>
+- 20_INDEX/index.md sha256: <FILL_ME>
+- 30_LEDGER/LEDGER__sha256.txt sha256: <FILL_ME>

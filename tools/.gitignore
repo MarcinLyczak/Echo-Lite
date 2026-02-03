@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+.venv
+venv/
+ENV/
+.idea/
+.vscode/
+.DS_Store
+
+# generated ledgers
+ledger/LEDGER__sha256.txt
+
+# never commit private vault / evidence by accident
+vault/
+vault_private/
+evidence_private/
+_PRIVATE/
+PRIVATE/
+**/*_private/
+**/*_PRIVATE/
+
+# common private artefacts
+*.pdf
+*.zip
+*.pgp
+*.enc
+*.asc
+
+# allow selected public heritage pdfs
+!docs/heritage/*.pdf
+!docs/heritage/*.PDF

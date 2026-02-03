@@ -1,0 +1,33 @@
+# ---- Echo‑Lite safety defaults ----
+# Keep private materials OUT of git.
+
+# Suggested private vault names
+PRIVATE_VAULT/
+private_vault/
+vault/
+vault_private/
+
+# Keys / secrets
+*.key
+*.pem
+*.p12
+*.pfx
+.env
+
+# Encrypted blobs / signatures (keep outside public git by default)
+*.enc
+*.pgp
+*.asc
+
+# Common private artefacts (avoid accidental commits)
+*.pdf
+*.zip
+
+# Allow explicit public heritage PDFs (if you keep them)
+!tools/docs/heritage/*.pdf
+!tools/docs/heritage/*.PDF
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

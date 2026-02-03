@@ -1,0 +1,6 @@
+# Example extra redaction rules (regex)
+# Replace full names with a placeholder:
+\b[A-Z][a-z]+\s+[A-Z][a-z]+\b => [REDACTED_NAME]
+
+# Replace long IDs like ABC-1234-XYZ:
+\b[A-Z]{2,5}-\d{3,6}-[A-Z]{2,5}\b => [REDACTED_ID]

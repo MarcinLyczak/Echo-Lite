@@ -1,0 +1,8 @@
+Suggested layout:
+
+00_CANON/
+10_EVIDENCE/
+20_INDEX/
+30_LEDGER/
+40_LOGS/
+90_ARCHIVE/

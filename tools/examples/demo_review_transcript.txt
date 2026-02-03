@@ -1,0 +1,19 @@
+[USER] I have a reviewer comment that I want to answer without escalating risk. Help me draft an internal note first.
+[ASSISTANT] L1 note:
+- goal: draft internal response outline
+- constraints: no external sending yet
+Questions:
+- what exactly did the reviewer claim?
+- what evidence do you have?
+
+[USER] Reviewer says: "Your definition is unclear and the proof misses the cyclic case."
+[ASSISTANT] L2 claims:
+- [SUPPORTED] reviewer asked for clarification of definition
+- [SUPPORTED] reviewer claims missing cyclic case
+- [UNKNOWN] whether the proof actually misses it (need check of section X)
+
+Draft (L3 internal):
+- clarify definition with 2 examples
+- add lemma covering cyclic case or cite existing lemma
+Assumptions:
+- paper version: v0.9 draft

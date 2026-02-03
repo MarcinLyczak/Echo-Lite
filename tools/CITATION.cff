@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "ECHO_LITE_TOOLS"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: "Łyczak"
+    given-names: "Marcin"
+    affiliation: "Warsaw University of Technology (affiliation at time of writing)"
+repository-code: "https://github.com/<YOUR_GITHUB_USERNAME>/echo-lite-tools"
+license: MIT
+keywords:
+  - audit trail
+  - tamper-evident log
+  - provenance
+  - human-ai collaboration
+  - reproducibility
+  - sha256
+  - jsonl
+abstract: >-
+  Minimal CLI tools for an Echo-Lite workflow: a tamper-evident session log (H_t),
+  lightweight risk/level tracking, and SHA-256 ledger generation/verification.
+date-released: 2026-02-02
+version: 0.1.4

@@ -1,0 +1,22 @@
+name: ci
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python syntax check
+        run: |
+          python3 -m py_compile \
+            tools/tools/*.py
+
+      - name: Verify PUBLIC_PACK integrity
+        run: |
+          bash scripts/verify_public_pack.sh

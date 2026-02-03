@@ -1,0 +1,20 @@
+{
+  "members": [
+    {
+      "id": "TODO_MEMBER1_FPR",
+      "weight": 1
+    },
+    {
+      "id": "TODO_MEMBER2_FPR",
+      "weight": 1
+    },
+    {
+      "id": "TODO_MEMBER3_FPR",
+      "weight": 1
+    }
+  ],
+  "notes": "Use public-key fingerprints as member IDs.",
+  "pass_fraction_core": 0.67,
+  "quorum_fraction_core": 0.67,
+  "schema": "echo-council/v1"
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Echo-Lite H_t entry v0.1",
+  "type": "object",
+  "required": [
+    "t",
+    "timestamp",
+    "w_t",
+    "y_t",
+    "mode",
+    "L_t"
+  ],
+  "properties": {
+    "t": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "ISO-8601 with timezone, e.g. 2026-01-29T12:34:56+01:00"
+    },
+    "w_t": {
+      "type": "string"
+    },
+    "y_t": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "VAULT",
+        "LEGAL",
+        "DRAFT",
+        "RESEARCH",
+        "TECH",
+        "OTHER"
+      ]
+    },
+    "L_t": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "WYNIKA",
+              "PRAWDOPODOBNE",
+              "BRAKI"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "filenames or citations"
+          }
+        }
+      }
+    },
+    "F1": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "F2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "hash_y": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
