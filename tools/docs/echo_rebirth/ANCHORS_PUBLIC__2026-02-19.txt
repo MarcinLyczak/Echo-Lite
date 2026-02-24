@@ -1,0 +1,31 @@
+# Public anchors (2026-02-19)
+
+This file records public-safe commitments (hashes) that bind this repo release to private material.
+
+## Evidence: chat transcripts archive (private)
+- plaintext archive: pamiec rozmow.zip
+  - size_bytes: 50948682
+  - md_files: 1026
+  - filename-date-range: 2025-03-08T10:16:47Z → 2026-01-03T21:58:06Z
+  - plaintext_sha256: (kept private; see PRIVATE_INFO)
+
+- ciphertext (GPG symmetric, AES256): evidence/echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg
+  - sha256: c6a20fd6bd4884cc7b4649af1ec43cce9847e0b4a3f231c0652b78f7463ebffd
+  - size_bytes: 50948772
+
+## PUBLIC_PACK binding
+- PUBLIC_PACK anchor file: public_kit/PUBLIC_PACK/anchors/EVIDENCE__TRANSCRIPTS__2026-02-19.json
+  - sha256: 36b17fe33378a1afb4d89458d42bc2745a3c0d53230c7a7fe20978c5da779b50
+
+- PUBLIC_PACK ledger file: public_kit/PUBLIC_PACK/LEDGER__sha256.txt
+  - sha256: 8ea1d6cbbf62a5b7320bda27d31b116ece46e9b031b02b1514c6b9c93ac61d98
+
+- PUBLIC_PACK fingerprint (value in file): public_kit/PUBLIC_PACK/FINGERPRINT.txt
+  - fingerprint: 8ea1d6cbbf62a5b7320bda27d31b116ece46e9b031b02b1514c6b9c93ac61d98
+
+## Quick verify
+```bash
+sha256sum evidence/echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg
+cat public_kit/PUBLIC_PACK/FINGERPRINT.txt
+grep 'anchors/EVIDENCE__TRANSCRIPTS__2026-02-19.json' public_kit/PUBLIC_PACK/LEDGER__sha256.txt
+```

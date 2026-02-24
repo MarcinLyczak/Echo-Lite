@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Echo-Lite H_t entry v0.1 (AutoLog minimal profile)",
+  "type": "object",
+  "required": [
+    "t",
+    "timestamp",
+    "mode",
+    "L_t"
+  ],
+  "properties": {
+    "t": {"type": "integer", "minimum": 0},
+    "timestamp": {
+      "type": "string",
+      "description": "ISO-8601 with timezone, e.g. 2026-01-29T12:34:56+01:00"
+    },
+
+    "mode": {
+      "type": "string",
+      "enum": ["VAULT", "LEGAL", "DRAFT", "RESEARCH", "TECH", "OTHER"]
+    },
+    "L_t": {"type": "integer", "minimum": 0, "maximum": 15},
+
+    "w_t": {"type": "string"},
+    "y_t": {"type": "string"},
+    "model_id": {"type": "string"},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "text"],
+        "properties": {
+          "kind": {"type": "string", "enum": ["WYNIKA", "PRAWDOPODOBNE", "BRAKI"]},
+          "text": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "filenames or citations"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+
+    "F1": {"type": "integer", "enum": [0, 1]},
+    "F2": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "hash_y": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "notes": {"type": "string"},
+
+    "algo": {"type": "string", "description": "hash algorithm id, e.g. ECHOHASH/v1"},
+    "prev": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "prev_msg_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "payload_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "context_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "msg_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+
+    "role": {"type": "string", "enum": ["user", "assistant"]},
+    "turn": {"type": "integer", "minimum": 0},
+    "turn_id": {"type": "string"}
+  },
+  "additionalProperties": false
+}

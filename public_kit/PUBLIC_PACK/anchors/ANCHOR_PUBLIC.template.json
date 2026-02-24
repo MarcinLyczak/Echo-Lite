@@ -5,7 +5,7 @@
     "vault.enc": "TODO_SHA256"
   },
   "notes": "Publish hashes of ciphertext only. Keep plaintext + keys private.",
-  "protocol_version": "echo-lite-v0.2.2",
+  "protocol_version": "echo-lite-v0.2.1",
   "pubkey_fingerprint": "TODO_OPTIONAL_PGP_FPR",
   "schema": "echo-anchor-public/v1"
 }

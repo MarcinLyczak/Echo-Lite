@@ -10,8 +10,8 @@ A stack pack is a small folder containing:
 Optionally it may also include a copy of the raw input (PRIVATE — do not commit).
 
 Usage:
-  python3 tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
-  python3 tools/echo_stack.py make --in transcript.txt --out stacks --name demo --rules rules.txt
+  python3 tools/tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
+  python3 tools/tools/echo_stack.py make --in transcript.txt --out stacks --name demo --rules rules.txt
 """
 
 from __future__ import annotations

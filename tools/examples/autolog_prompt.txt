@@ -11,4 +11,6 @@ Rules:
 - Avoid repeating private content; prefer hashes and short redacted previews.
 - Use algo="ECHOHASH/v1" when emitting hashes.
 
+Optional: if you want symmetric logs, you may emit two lines per turn (user + assistant) by adding fields like role="user"/"assistant" and turn or turn_id.
+
 When I say EXPORT_HT, output only JSONL (each HT_APPEND object on its own line), with no extra commentary.

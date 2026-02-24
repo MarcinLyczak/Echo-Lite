@@ -1,4 +1,4 @@
-# Echo-Lite Public Kit v0.2.2
+# Echo-Lite Public Kit v0.2.4
 
 This kit is split into two parts:
 

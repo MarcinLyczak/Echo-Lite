@@ -14,14 +14,33 @@ For each step `t`, we compute:
 We also embed an algorithm identifier so that two different implementations cannot silently “almost match”.
 
 ## Canonicalization
-Hash input must be canonical. In v1 we use a simple, practical canonical form:
+Hash input must be canonical. Otherwise two JSON encodings that look “the same” to a human can produce **different** hashes.
 
-- JSON object
-- UTF‑8
-- keys sorted
-- separators without whitespace
+EchoHash v1 keeps canonicalization lightweight (it is **not** full RFC 8785 JCS), but it freezes a few rules so independent implementations can still agree.
 
-(If you need a normative standard, use RFC 8785 JSON Canonicalization Scheme, but this repo keeps v1 implementation lightweight.)
+### `canon(x)` in ECHOHASH/v1
+We define `canon(x)` as:
+
+- Recursively **NFC-normalize** all strings (values *and* keys).
+- Serialize as JSON with:
+  - `ensure_ascii=False` (keep UTF‑8 as UTF‑8; avoid unnecessary `\uXXXX` escapes),
+  - `sort_keys=True` (stable key order, recursively),
+  - `separators=(",", ":")` (no whitespace after comma/colon),
+  - `allow_nan=False` (reject NaN/Infinity).
+- Encode the resulting string as **UTF‑8** bytes (**no extra newline**).
+
+### Why the fuss?
+A hash is a byte‑level accountant: it doesn’t care that you “only prettified it”.
+
+- **Whitespace matters for hashing:** `{"a":1}` ≠ `{"a": 1}`
+- **Key order matters for hashing:** `{"a":1,"b":2}` ≠ `{"b":2,"a":1}`
+
+### Notes
+- Arrays/lists keep their order (we do **not** sort arrays).
+- Whitespace *inside* strings is content and should change the hash (`"hello"` ≠ `"hello "`).
+- Floats can vary across languages; if you need strict cross‑implementation reproducibility, consider encoding critical numbers as strings/Decimal.
+
+(If you need a normative standard, use RFC 8785 JSON Canonicalization Scheme; EchoHash v1 intentionally stays minimal.)
 
 ## Definitions
 Let `canon(x)` be canonical JSON serialization.

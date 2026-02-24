@@ -126,7 +126,8 @@ def verify_cmd(path: Path, recompute: bool, include_params: bool) -> int:
 
     for rec in read_jsonl(path):
         total += 1
-        want_prev = rec.get("prev_msg_sha256")
+        # Accept 'prev' as an alias (used in some HT_APPEND templates).
+        want_prev = rec.get("prev_msg_sha256", rec.get("prev"))
         payload_h = rec.get("payload_sha256")
         context_h = rec.get("context_sha256")
         msg_h = rec.get("msg_sha256")

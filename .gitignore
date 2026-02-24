@@ -1,33 +1,63 @@
-# ---- Echo‑Lite safety defaults ----
-# Keep private materials OUT of git.
+# Echo-Lite — defensive .gitignore (public-safe defaults)
+#
+# Goal: reduce the chance of accidentally committing private evidence
+# (PDFs, exports, encrypted bundles, vault folders). Still always review:
+#   git status
 
-# Suggested private vault names
-PRIVATE_VAULT/
-private_vault/
-vault/
-vault_private/
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.bak
 
-# Keys / secrets
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- LaTeX build artefacts ---
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# --- Sensitive / bulky artefacts (keep private; publish only hashes/anchors) ---
+*.pdf
+*.zip
+*.7z
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.xz
+*.enc
+*.gpg
+*.asc
 *.key
 *.pem
 *.p12
 *.pfx
-.env
 
-# Encrypted blobs / signatures (keep outside public git by default)
-*.enc
-*.pgp
-*.asc
+# --- Private vault folders (recommended layout; keep OUT of public git) ---
+00_CANON/
+10_EVIDENCE/
+20_INDEX/
+30_LEDGER/
+40_LOGS/
+90_ARCHIVE/
 
-# Common private artefacts (avoid accidental commits)
-*.pdf
-*.zip
+# Common local names
+ECHO_VAULT_PRIVATE/
+ECHO_CLEANROOM/
+vault/
+VAULT/
 
-# Allow explicit public heritage PDFs (if you keep them)
-!tools/docs/heritage/*.pdf
-!tools/docs/heritage/*.PDF
-
-# OS / editor
-.DS_Store
-Thumbs.db
-*.swp
+# Convention: keep any *_private folders out of public history
+_private/
+**/_private/

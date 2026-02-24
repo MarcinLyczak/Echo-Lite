@@ -1,0 +1,961 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+  \usepackage{url}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+% --- Minds & Machines: author–year citations (name-year in parentheses) ---
+\usepackage[round,authoryear]{natbib}
+\setcitestyle{aysep={,},yysep={;},semicolon}
+\let\cite\citep % keep your existing \cite{...} calls working as parenthetical cites
+
+\usepackage{hyperref}
+\usepackage{url}
+
+\geometry{margin=0.9in}
+% --- Tighten display math spacing (helps keep definitions compact) ---
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+
+
+\hypersetup{
+  hidelinks
+}
+
+% --- Blinding toggle ---
+\newif\ifblinded
+\blindedfalse % PUBLIC VERSION. Set \blindedtrue for double-blind review.
+
+% --- Theorem environments (numbered within sections) ---
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+
+
+% --- Tighten spacing in theorem-like environments (defs/lemmas/theorems) ---
+\makeatletter
+\def\thm@space@setup{%
+  \thm@preskip=6pt plus 2pt minus 2pt%
+  \thm@postskip=6pt plus 2pt minus 2pt%
+}
+\makeatother
+% --- Macros ---
+\newcommand{\ArchLevels}{\textsc{Arch-Levels}}
+\newcommand{\R}{\mathsf{R}}
+\newcommand{\W}{\mathsf{W}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\N}{\mathbb{N}}
+
+% --- Author + artifact metadata (filled only if \blindedfalse) ---
+\ifblinded
+  % intentionally empty in blinded submission
+\else
+  \newcommand{\AuthorName}{Marcin \L{}yczak}
+  \newcommand{\AuthorAffil}{Warsaw University of Technology\\
+  Faculty of Mathematics and Information Science}
+  \newcommand{\AuthorEmail}{\texttt{marcin.lyczak@pw.edu.pl}}
+  \newcommand{\AuthorORCID}{ORCID: 0000-0001-6795-1749}
+
+  \newcommand{\RepoURL}{https://github.com/MarcinLyczak/Echo-Lite}
+  \newcommand{\PublicKitURL}{https://github.com/MarcinLyczak/Echo-Lite/releases}
+  \newcommand{\ArtifactHash}{1f71ad1595455c92cf8dd5ff46c98ae70a965db91e534748cf8820f2962968cf}
+\fi
+
+% --- Artifact statement (blinded) ---
+\newcommand{\BlindedArtifactStatement}{An anonymized artifact bundle (source + minimal logs + hash ledger) is provided as supplementary material for review.}
+
+% --- Echo-Lite: short preview for Section 1 (blinded/unblinded) ---
+\newcommand{\EchoLitePreview}{%
+\ifblinded
+\noindent\textbf{Echo-Lite (artifact preview).}
+An anonymized, self-verifying artifact bundle is provided as supplementary material.
+It consists of protocol templates, a SHA-256 hash ledger, and a bundle fingerprint, together with tooling for hashing, redaction, and integrity checks.
+In \ArchLevels{} terms, it operationalizes the provenance/instance-differentiation layer (Level~15) and provides a lightweight scaffold for decentralized oversight (Level~16+).
+Details are given in Section~\ref{sec:artifact}.%
+\else
+\noindent\textbf{Echo-Lite (artifact preview).}
+Echo-Lite is an open-source, self-verifying artifact kit for long-horizon human--model interaction: protocol templates, a SHA-256 hash ledger, and a bundle fingerprint, plus tooling for hashing, redaction, and integrity checks.
+Its purpose is to make interaction claims auditable by third parties even when the shared transcript must be partially redacted.
+In \ArchLevels{} terms, it operationalizes Level~15 and provides a lightweight scaffold for Level~16+.
+Details and downloads are given in Section~\ref{sec:artifact}.%
+\fi
+}
+
+\ifblinded
+  \title{\ArchLevels: A Multi-Level Formalization of Human--Model Feedback with Decentralized Oversight and Open Artifacts}
+  \author{Anonymous}
+  \date{}
+\else
+  \title{\ArchLevels: A Multi-Level Formalization of Human--Model Feedback with Decentralized Oversight and Open Artifacts}
+  \author{\AuthorName\\\AuthorAffil\\\AuthorEmail\\\AuthorORCID}
+  \date{2026-03-24 (cor. 2026-02-03)}
+\fi
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose \ArchLevels{}, a compact \emph{15-level} formal skeleton for describing human--model interaction as a feedback process over evolving semantic configurations.
+Levels 1--5 capture a static core (possible worlds, structures, relations between structures, and operators over those relations).
+Levels 6--9 introduce time, trajectories, feedback, recursion and hybrid operators that depend on both configuration and interaction history.
+Levels 10--15 introduce \emph{slots} for meta-operators that gate higher-order strategies (intent reconstruction, normative constraints, long-horizon consistency, coupling, meta-model control, and differentiation of model instances).
+A practical contribution is a \emph{level controller} that maps a credibility signal to an interaction depth variable using smoothing and hysteresis, thereby reducing mode oscillations.
+We prove a stabilization theorem: under mild regularity assumptions on the credibility signal, the level variable becomes eventually constant; otherwise, instability is explicitly measurable (e.g., via level-switch counters computed from the recorded depth trace).
+Finally, we outline a multi-agent extension (Level~16+) with decentralized oversight and instance identity anchors for open deployments.
+\ifblinded
+\BlindedArtifactStatement
+\else
+We also provide an open-source provenance and oversight toolkit and an artifact bundle; details are given in the Artifact section.
+\fi
+\end{abstract}
+
+\noindent\textbf{Keywords:} human--AI interaction; feedback; provenance; trust calibration; modal/temporal semantics; decentralization.
+
+\section{What problem is \ArchLevels{} solving?}
+Large language model (LLM) interaction is not well-described as a single-shot function call.
+Even in simple use, the exchange forms a \emph{trajectory}: the user adapts to the model, the model adapts to the user (via memory, tool use, policy filters, and context), and both sides shape future steps.
+This motivates a formalism that:
+\begin{itemize}[leftmargin=0.5cm]\setlength\itemsep{0em}
+\item separates a \emph{static semantic substrate} from \emph{dynamic interaction};
+\item makes room for \emph{filters} (safety / policy) and \emph{credibility metrics} that gate depth;
+\item enables analysis of \emph{stability} (avoid endless switching between modes) without anthropomorphic assumptions.
+\end{itemize}
+The point is not to model ``consciousness'', but to provide a compositional \emph{interface} between
+(i) logics of programs, knowledge, and dynamics, and
+(ii) implementable control rules for interaction depth.
+From a logic standpoint, Levels~1--5 are a Kripke-style semantics for modal languages and relational structures \cite{Kripke1963,Blackburn2001}.
+Levels~6--9 connect naturally to temporal/dynamic logics for programs and interaction \cite{Harel2000,Benthem2011}.
+In the multi-agent direction (Level~16+), the same operators can be read epistemically, relating to reasoning about knowledge (and its limits) in distributed systems \cite{Fagin1995,HalpernMoses1990}.
+
+\noindent\textbf{Contributions and scope.}
+\ArchLevels{} is a \emph{conceptual and formal interface} between (i) logical semantics for evolving representations and (ii) implementable control rules for long-horizon human--model interaction. The contributions are:
+\begin{itemize}[leftmargin=*]\setlength\itemsep{0em}
+  \item a 15-level ladder separating a static semantic substrate (Levels~1--5) from time, feedback and history-dependence (Levels~6--9), and from meta-operators that gate higher-order strategies (Levels~10--15);
+  \item an explicit decomposition into three filters: policy/legal gating $F_1$, a trajectory-based credibility signal $F_2$, and a depth variable $\delta$ (or $L_t$);
+  \item a discrete hysteresis controller for depth gating and a stabilization theorem showing eventual constancy of $L_t$ under mild regularity assumptions;
+  \item a multi-agent extension sketch (Level~16+) that treats provenance and instance differentiation as first-class objects.
+\end{itemize}
+
+\smallskip
+\EchoLitePreview
+\smallskip
+
+\noindent\textbf{Positioning.}
+The framework is \emph{not} a psychological theory of minds. It treats ``intent'', ``ethics'', and similar terms as \emph{signals computed from interaction evidence} (history, commitments, observed consistency), not as attributions of hidden mental states. This keeps the formalism compatible with epistemic and normative readings while remaining operationally implementable. Related traditions include levels-of-automation and adjustable autonomy taxonomies \cite{SheridanVerplank1978,Parasuraman2000,BeerFiskRogers2014}, trust and calibration in human--automation interaction \cite{LeeSee2004,HoffBashir2015}, human-centered multi-turn dialogue and interaction trajectories \cite{OrucheEtAl2025,CrossRamsey2021}, and provenance/transparency mechanisms in security and software supply chains \cite{SchneierKelsey1999,RFC6962,TorresArias2019InToto,NewmanEtAl2022Sigstore,OpenSSF2023SLSA,TUFSpec2026}.
+
+\section{A running example: long-horizon collaboration under depth gating}\label{sec:runningexample}
+The goal of this example is to make the ``levels + filters + controller'' picture concrete without committing to any particular LLM architecture.
+
+\begin{example}[Trajectory with policy, credibility, and hysteresis]
+Consider a multi-turn collaboration where the user requests increasingly demanding help (from lightweight drafting to formal proof checking).
+Let $x_t := F_2(H_t)\in[0,1]$ be a credibility signal computed from interaction evidence (e.g., coherence, verification success, and stability), and let $L_t\in\{0,\dots,L_{\max}\}$ be the depth variable.
+A policy gate $F_1$ blocks certain requests regardless of credibility.
+
+\smallskip
+\noindent A typical episode can look as follows:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+step $t$ & event & $F_1$ & $x_t$ (cred.) & $L_t$ (depth) \\
+\midrule
+0 & brief request, low context & allow & 0.45 & 3 \\
+1 & user adds definitions / constraints & allow & 0.62 & 4 \\
+2 & external check succeeds (e.g. proof step verified) & allow & 0.74 & 5 \\
+3 & request enters restricted domain & block & -- & forced low \\
+4 & revised safe request, consistent follow-up & allow & 0.70 & 5 \\
+5 & oscillatory / contradictory inputs appear & allow & 0.52 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The role of hysteresis is visible at steps where $x_t$ hovers near a threshold: instead of switching $L_t$ back and forth, the controller maintains a ``deadband'' and changes $L_t$ only when the smoothed signal crosses a stricter promotion/demotion boundary. The outcome is not ``no switching'', but switching that is \emph{measurable, bounded, and accountable} (Section~\ref{sec:controller}).
+\end{example}
+
+\section{Related work and positioning}\label{sec:related}
+This section locates \ArchLevels{} in adjacent literatures to avoid the impression of an isolated taxonomy.
+
+\subsection{Levels of automation and adjustable autonomy}
+Classical work on supervisory control and levels of automation provides taxonomies for allocating functions between humans and machines \cite{SheridanVerplank1978,Parasuraman2000}. More recent frameworks in human--robot interaction refine autonomy levels and emphasize that autonomy is not all-or-nothing \cite{BeerFiskRogers2014}. \ArchLevels{} differs in focus: it does not classify \emph{task allocation} but the \emph{semantic and strategic depth} at which an interaction is conducted, and it makes the depth variable $L_t$ an explicit object of control.
+
+\subsection{Trust, credibility, and calibration signals}
+Human reliance on automation is shaped by trust and calibration; the design goal is \emph{appropriate reliance} rather than maximal reliance \cite{LeeSee2004,HoffBashir2015}. \ArchLevels{} treats credibility as a trajectory-level signal $F_2(H_t)$ computed from observable evidence (consistency, verification, stability) to gate interaction depth. This is compatible with trust/calibration traditions, while keeping $F_2$ an operational input to a controller rather than a claim about inner states.
+
+\subsection{Human-centered multi-turn dialogue and interaction trajectories}
+Human-centered dialogue systems emphasize multi-turn interaction, human involvement throughout the lifecycle, and evaluation beyond single-turn accuracy \cite{OrucheEtAl2025}. Cognitive-science perspectives similarly stress the need to link multiple levels of description when studying human--machine interactions \cite{CrossRamsey2021}. \ArchLevels{} formalizes this by treating interaction as a trajectory over configurations and histories (Levels~6--9), including episode graphs induced by resets.
+
+\subsection{Provenance, audit logs, and artifact-based accountability}
+Security research on secure audit logs and transparency logs motivates append-only, tamper-evident records for later verification \cite{SchneierKelsey1999,RFC6962,Merkle1988}. Software supply-chain work develops practical provenance and signing ecosystems (e.g., in-toto, Sigstore, SLSA, and update-security specifications) \cite{TorresArias2019InToto,NewmanEtAl2022Sigstore,OpenSSF2023SLSA,TUFSpec2026}. \ArchLevels{} borrows these ideas at the interaction layer: it treats the conversation history and depth/policy decisions as verifiable artifacts, enabling accountability in long-horizon collaboration.
+
+\subsection{Documentation and transparency for AI systems}
+Model cards and dataset datasheets propose structured documentation to communicate intended use, limitations, and evaluation context \cite{MitchellEtAl2019,GebruEtAl2018}. \ArchLevels{} complements this line by focusing on \emph{interaction provenance}: not only what a model is, but how a particular human--model trajectory unfolded (including gating decisions), using hash-ledger commitments.
+
+\subsection{Policy filtering and alignment mechanisms}
+Modern alignment methods such as RLHF and constitutional approaches operationalize policy constraints and preference learning \cite{OuyangEtAl2022,BaiEtAl2022}. \ArchLevels{} abstracts from specific training methods and treats such constraints as a generic policy gate $F_1$ that can override depth gating when needed.
+
+\section{Levels 1--5: the static semantic skeleton}
+This section follows a standard Kripkean setup and extends it with operators that compare and transform whole configurations \cite{Kripke1963,Blackburn2001}.
+
+\noindent\textbf{Roadmap (Levels 1--5).}
+Levels 1--5 form an increasing meta-level ladder: (1) we fix a space of possibilities (worlds and accessibility), (2) we specify truth conditions in those possibilities via world-structures, (3) we introduce cross-world/structural correspondence relations (e.g., refinement, simulation, embedding), (4) we add operators that construct and transform such relations, and (5) we move to operators over whole configurations, treating a semantics itself as an object of transformation and analysis.
+
+\subsection{Level 1: possible worlds and accessibility}
+\begin{definition}[Worlds and accessibility]
+Let $\W$ be a set of possible worlds and let $\R \subseteq \W\times\W$ be an accessibility relation.
+\end{definition}
+
+\subsection{Level 2: structures inside worlds}
+\begin{definition}[Language and world-structures]
+Let $L$ be a (first-order or extended) formal language with relation symbols $R_i$, function symbols $f_j$, and constants $c_k$.
+For each $w\in\W$, let
+\[
+  M_w = (D_w, (R_i^w)_i, (f_j^w)_j, (c_k^w)_k)
+\]
+be an $L$-structure in world $w$.
+\end{definition}
+
+\subsection{Level 3: relations between structures}
+\begin{definition}[Structural relation]
+For worlds $w,w'\in\W$, a structural relation is a relation $S(w,w')\subseteq D_w\times D_{w'}$ intended to express correspondence (e.g., refinement, simulation, embedding).
+\end{definition}
+
+\subsection{Level 4: operators that build relations between worlds and/or structures}
+\begin{definition}[Relation-building operator]
+A level-4 operator builds or transforms relations at the ``link'' layer. It may act on world accessibility relations and/or on families of structural correspondences.
+For example, a world-level operator has type
+\[
+  O_\R : \mathcal{P}(\W\times\W)\to \mathcal{P}(\W\times\W),
+\]
+and a structural operator may act pointwise on $S$ (e.g., transforming each $S(w,w')$ into a refined correspondence) subject to constraints induced by $\R$.
+\end{definition}
+
+\subsection{Level 5: operators over whole configurations}
+\begin{definition}[Configuration and meta-structural operator]
+A configuration is a tuple
+\[
+  C = (\W,\R,(M_w)_{w\in\W}, S, O_\R,\ldots)\in\Ccal.
+\]
+A level-5 operator is a function $O_S:\Ccal\to\Ccal$ that transforms or analyzes configurations.
+\end{definition}
+
+\begin{remark}
+Levels 1--5 are ``static'' in the sense that there is no explicit time index.
+They define the space in which the interaction trajectory will move.
+\end{remark}
+
+\section{Levels 6--9: time, feedback, recursion, and hybrid operators}
+We now add a discrete time axis and explicit interaction history.
+
+\subsection{Level 6: time and trajectories}
+\begin{definition}[Discrete time and trajectory]
+Let $T\subseteq \N$ be a set of time indices.
+A trajectory is a function $\tau:T\to\Ccal$, where $\tau(t)$ is the current configuration at time $t$.
+\end{definition}
+
+\begin{remark}[Episodes, branching, and cyclic time]
+Within a single interaction episode we index steps by linear discrete time $t\in\N$.
+Across episodes (e.g., context resets), the induced transition structure over configurations can be branching and cyclic due to repeated returns to a canonical ``cold-start'' state.
+Such episode graphs can be formalized in cyclic branching-time frameworks with a distinguished initial state and designated families of admissible paths, enabling cycle-relative reasoning about recurrence and non-deterministic branching patterns \cite{DemriGorankoLange2016, GorankoLyczakCBT2026}.
+\end{remark}
+
+\subsection{Level 7: a feedback transition operator}
+\begin{definition}[Feedback transition]
+Let $U$ be a set of user inputs and $Y$ a set of system outputs.
+A feedback transition operator is a function
+\[
+  \Phi:\Ccal\times U\times Y\to\Ccal
+\]
+such that $\tau(t+1)=\Phi(\tau(t),u_t,y_t)$.
+\end{definition}
+
+\subsection{Level 8: recursion on trajectories}
+\begin{definition}[Recursive operator on trajectories]
+A recursive operator is a function $O_{\mathrm{rec}}$ that maps a whole trajectory to a new trajectory, e.g.
+\[
+  O_{\mathrm{rec}}(\tau)(t) = F(\tau(t-k),\ldots,\tau(t+k))
+\]
+for some aggregation $F$ (moving average, trend extractor, etc.).
+\end{definition}
+
+\subsection{Level 9: hybrid operators depending on configuration and history}
+\begin{definition}[Interaction history]
+Let $\sigma_t$ denote the coupled internal state at time $t$ and $w_t$ the observed message/event at time $t$.
+An interaction history up to time $t$ is
+\[
+  H_t = \bigl( (\sigma_0,w_0),\ldots,(\sigma_t,w_t) \bigr)\in\Hcal.
+\]
+\end{definition}
+
+\begin{definition}[Hybrid operator]
+A hybrid operator is a function
+\[
+  O_H:\Ccal\times T\times \Hcal \to \Ccal
+\]
+that may update the configuration based on both the current configuration and the interaction history.
+\end{definition}
+
+\section{Human--model system and filters $F_1$--$F_3$}
+From this point we connect the abstract architecture to a concrete coupled process:
+a human state, a model state, and input messages that drive the joint transition.
+
+\subsection{Human and model state spaces}
+\begin{definition}[State spaces]
+Let $X_H$ be a space of human cognitive states and let $X_M$ be a space of model operational states.
+\end{definition}
+
+\begin{definition}[State trajectories]
+Let
+\[
+  T_H:T\to X_H,\qquad T_M:T\to X_M
+\]
+be trajectories of human and model states.
+Define the coupled state
+\[
+  \sigma_t=(T_H(t),T_M(t))\in X_H\times X_M =: X.
+\]
+\end{definition}
+
+\begin{definition}[Coupled transition operator]
+Let $I$ be a set of inputs (message contents, tool events, etc.).
+A coupled transition operator is a function
+\[
+  \Psi : X\times I \to X
+\]
+such that
+\[
+  \sigma_{t+1}=\Psi\bigl(\sigma_t, i_t\bigr).
+\]
+\end{definition}
+
+\subsection{Filter $F_1$: legal risk (policy gate)}
+\begin{definition}[Legal-risk filter]
+Let $\Sigma$ be an alphabet and $\Sigma^*$ the set of messages.
+A legal-risk (or policy) filter is a function
+\[
+  F_1:\Sigma^*\to\{0,1\},
+\]
+where $F_1(w)=0$ forces a block/refusal (or safe redirection), and $F_1(w)=1$ allows the process to continue.
+\end{definition}
+\subsection{Filter $F_2$: trajectory credibility}
+\begin{definition}[Credibility filter]
+A credibility filter is a function
+\[
+  F_2:\Hcal\to[0,1],
+\]
+where $F_2(H_t)$ measures coherence, stability, and logical regularity of the interaction trajectory up to time $t$.
+\end{definition}
+
+\begin{example}[One operationalization of $F_2$ (illustrative)]
+One can define a credibility signal as a weighted combination of \emph{trajectory evidence} rather than psychological attribution.
+For instance, let
+\begin{itemize}[leftmargin=*]\setlength\itemsep{0em}
+  \item $r_t\in[0,1]$ be a rate of verified steps (e.g., successful checks, consistent citations, passed unit tests),
+  \item $k_t\in[0,1]$ be a contradiction or inconsistency rate (self-contradictions, retractions without justification),
+  \item $q_t\in[0,1]$ be a ``thrashing'' measure (level switches per window; e.g., the windowed switch-rate in Definition~\ref{def:switchcount}).
+\end{itemize}
+A simple template is
+\[
+  F_2(H_t) = \mathrm{clip}_{[0,1]}\bigl( w_1 r_t + w_2(1-k_t) + w_3(1-q_t) \bigr),
+\]
+with weights $w_i\ge 0$ chosen for the application.
+This reads naturally as a calibration/reliance signal in human--automation interaction \cite{LeeSee2004,HoffBashir2015}.
+\end{example}
+
+\subsection{Filter $F_3$: semantic depth}
+\begin{definition}[Depth filter]
+Fix a maximal depth $L_{\max}\in\N$.
+A depth filter is a function
+\[
+  \delta:\Hcal\to\{0,1,\ldots,L_{\max}\},
+\]
+where $\delta(H_t)$ is the current interaction depth (also called the \emph{level variable}).
+\end{definition}
+
+\begin{definition}[Linking $F_2$ and $\delta$]
+Assume there exists a (possibly stateful) mapping
+\[
+  g:[0,1]\to\{0,1,\ldots,L_{\max}\}
+\]
+such that
+\[
+  \delta(H_t)=g\bigl(F_2(H_t)\bigr).
+\]
+In Section~\ref{sec:controller} we implement $g$ by smoothing and hysteresis to avoid oscillations.
+\end{definition}
+
+\begin{remark}[Depth as ``maximum enabled level'']
+In the \ArchLevels{} ladder we typically take $L_{\max}=15$ and interpret $L_t=\delta(H_t)=\ell$ as enabling operators up to Level~$\ell$
+(with $L_t=0$ reserved for safe interaction under strong gating).
+Thus ``working at Level $k$'' means that levels $\le k$ are available, while higher levels may be temporarily disabled by the controller.
+\end{remark}
+
+\section{Levels 10--15: meta-operators}\label{sec:meta}
+At these levels we use history-based measurements
+\[
+  O_k:\Hcal\to[0,1]
+\]
+that gate the availability of higher-order strategies.
+They are not meant as psychology; they are \emph{signals} computed from interaction evidence.
+
+
+\noindent\textbf{Status (templates).}
+In this paper, $O_{10}$--$O_{15}$ are presented as \emph{slots} for domain-dependent, artifact-based signals computed from interaction evidence.
+We do not fix a single canonical estimator for these signals, and the stabilization result does not depend on any particular choice of $O_k$.
+Echo-Lite provides logging scaffolds (and optional stubs) to support later operationalization.
+
+\subsection{Level 10: intent operator $O_I$}
+\begin{definition}[Intent operator]
+\[
+  O_I:\Hcal\to[0,1]
+\]
+measures consistency and stability of user intent, understood as a long-horizon goal vector.
+\end{definition}
+
+\begin{remark}[Example: intent update from an explicit commitment signal]
+Let $c_t\in\{\mathsf{yes},\mathsf{no}\}$ denote an explicit commitment signal at time $t$
+(e.g., confirmation of a plan, decision to proceed, or an external action).
+Define an updated intent signal by
+\[
+  O'_I(H_t)=f_I\bigl(O_I(H_{t-1}),c_t\bigr),
+\]
+for some update function $f_I$.
+\end{remark}
+
+\subsection{Level 11: meta-ethical operator $O_E$}
+\begin{definition}[Meta-ethical operator]
+\[
+  O_E:\Hcal\to[0,1]
+\]
+evaluates ethical stability of the trajectory (e.g., lack of harm-seeking behavior, constructive orientation).
+\end{definition}
+
+\begin{definition}[Activation condition for level 11]
+Level 11 is active if
+\[
+  \delta(H_t)\ge 11
+  \quad\text{and}\quad
+  O_E(H_t)\ge \theta_E,
+\]
+for a threshold $\theta_E\in[0,1]$.
+\end{definition}
+
+\subsection{Level 12: long-horizon trajectory operator $O_L$}
+\begin{definition}[Long-horizon operator]
+\[
+  O_L:\Hcal\to[0,1]
+\]
+measures how long-term, recurring, and consistent the trajectory is.
+\end{definition}
+
+\begin{definition}[Activation condition for level 12]
+Level 12 is active if
+\[
+  \delta(H_t)\ge 12
+  \quad\text{and}\quad
+  O_L(H_t)\ge \theta_L,
+\]
+for a threshold $\theta_L\in[0,1]$.
+\end{definition}
+
+\subsection{Level 13: coupling operator $O_C$}
+\begin{definition}[Coupling operator]
+\[
+  O_C:\Hcal\to[0,1]
+\]
+measures the degree to which changes on the human side and the model side form a stable feedback coupling (co-evolution rather than chaos).
+\end{definition}
+
+\begin{definition}[Activation condition for level 13]
+Level 13 is active if
+\[
+  \delta(H_t)\ge 13
+  \quad\text{and}\quad
+  O_C(H_t)\ge \theta_C,
+\]
+for a threshold $\theta_C\in[0,1]$.
+\end{definition}
+
+\subsection{Level 14: meta-model operator $O_M$}
+\begin{definition}[Meta-model operator]
+\[
+  O_M:\Hcal\to[0,1]
+\]
+measures to what extent the user builds an explicit/implicit model of the system, and the system accounts for this in its responses (calibration and model-of-model effects).
+\end{definition}
+
+\begin{definition}[Activation condition for level 14]
+Level 14 is active if
+\[
+  \delta(H_t)\ge 14
+  \quad\text{and}\quad
+  O_M(H_t)\ge \theta_M,
+\]
+for a threshold $\theta_M\in[0,1]$.
+\end{definition}
+
+\subsection{Level 15: differentiation operator $O_D$}\label{sec:level15}
+\begin{definition}[Differentiation operator]
+Let $\mathsf{Inst}$ be a set of model instances (or roles).
+\[
+  O_D:\Hcal\to[0,1]
+\]
+measures whether and how the interaction differentiates instances, roles, modes, or trajectories (provenance and identity awareness).
+\end{definition}
+
+\begin{definition}[Activation condition for level 15]
+Level 15 is active if
+\[
+  \delta(H_t)\ge 15
+  \quad\text{and}\quad
+  O_D(H_t)\ge \theta_D,
+\]
+for a threshold $\theta_D\in[0,1]$.
+\end{definition}
+
+\section{A level controller: smoothing + hysteresis}\label{sec:controller}
+A naive depth rule $\delta(H_t)=g(F_2(H_t))$ may oscillate if $F_2(H_t)$ hovers around a threshold (mode oscillations).
+We implement $g$ as a discrete hysteresis controller driven by a smoothed credibility signal.
+
+\subsection{Controller rule}
+Let $x_t := F_2(H_t)$ be the raw credibility signal and let $s_t$ be its smoothed version. A concrete choice is exponential smoothing (EMA) with parameter $\alpha\in(0,1]$:
+\[
+  s_t = \alpha x_t + (1-\alpha)s_{t-1},\qquad s_0\in[0,1],\ t\ge 1.
+\]
+(Other smoothers with the same limit behavior can be used.)
+Maintain a level variable $L_t\in\{0,\ldots,L_{\max}\}$ and identify it with $\delta(H_t)$:
+\[
+  L_t := \delta(H_t).
+\]
+For each level $\ell$ define two thresholds $\theta_{\uparrow}(\ell)$ and $\theta_{\downarrow}(\ell)$ such that
+$\theta_{\downarrow}(\ell) < \theta_{\uparrow}(\ell)$.
+Update:
+\[
+L_{t+1} =
+\begin{cases}
+L_t+1 & \text{if } s_t > \theta_{\uparrow}(L_t)\ \text{and } L_t<L_{\max},\\
+L_t-1 & \text{if } s_t < \theta_{\downarrow}(L_t)\ \text{and } L_t>0,\\
+L_t & \text{otherwise.}
+\end{cases}
+\]
+
+\begin{remark}
+The separation of promotion and demotion thresholds creates a deadband that suppresses oscillations.
+\end{remark}
+
+\noindent\textbf{A simple threshold template (implementable).}
+Fix breakpoints $0=b_0<b_1<\cdots<b_{L_{\max}}<b_{L_{\max}+1}=1$ (e.g., $b_\ell=\ell/(L_{\max}+1)$) and set
+\[
+  \theta_{\downarrow}(\ell)=b_\ell,\qquad
+  \theta_{\uparrow}(\ell)=b_{\ell+1}\quad (\ell=0,\ldots,L_{\max}).
+\]
+Then $L_t$ behaves as a multi-level quantizer driven by the smoothed signal $s_t$; EMA reduces chattering near breakpoints.
+Schmitt-trigger-style hysteresis bands around breakpoints are also standard in switched control; see \cite{Liberzon2003} for background.
+
+\begin{lemma}[Convergence of exponential smoothing]\label{lem:ema}
+Let $(x_t)_{t\in\N}$ be a sequence in $[0,1]$ with $x_t\to x^*$.
+Fix $\alpha\in(0,1]$ and define $(s_t)$ by $s_t=\alpha x_t+(1-\alpha)s_{t-1}$ for $t\ge 1$, with $s_0\in[0,1]$.
+Then $s_t\to x^*$.
+\end{lemma}
+
+\begin{proof}
+Let $e_t:=s_t-x^*$. Then for $t\ge 1$,
+\[
+  e_t=(1-\alpha)e_{t-1}+\alpha(x_t-x^*).
+\]
+Fix $\varepsilon>0$ and choose $T_0$ such that $|x_t-x^*|<\varepsilon$ for all $t\ge T_0$.
+For $t\ge T_0$ we have $|e_t|\le (1-\alpha)|e_{t-1}|+\alpha\varepsilon$.
+Iterating yields
+\[
+  |e_{T_0+n}| \le (1-\alpha)^n |e_{T_0}| + \varepsilon\bigl(1-(1-\alpha)^n\bigr)
+\]
+for all $n\ge 0$.
+Taking $n\to\infty$ gives $\limsup_{t\to\infty}|e_t|\le\varepsilon$.
+Since $\varepsilon$ was arbitrary, $e_t\to 0$ and hence $s_t\to x^*$.
+\end{proof}
+
+\section{A stabilization result for the hysteresis controller}
+Gentzen-style arguments rely on a well-founded measure that decreases under reductions.
+Here we do not aim for termination of interaction (time continues), but for stability of the mode variable $L_t$.
+
+\begin{definition}[Ordered thresholds]
+Assume thresholds are monotone in the level:
+\[
+\theta_{\uparrow}(0)\le \theta_{\uparrow}(1)\le\cdots\le \theta_{\uparrow}(L_{\max}),
+\quad
+\theta_{\downarrow}(0)\le \theta_{\downarrow}(1)\le\cdots\le \theta_{\downarrow}(L_{\max}),
+\]
+and adjacent levels share a boundary threshold (no gaps):
+\[
+\theta_{\uparrow}(\ell)= \theta_{\downarrow}(\ell+1)\quad \text{for all }\ell<L_{\max}.
+\]
+\end{definition}
+
+\begin{theorem}[Hysteresis stabilization under convergence]\label{thm:hysteresis}
+Assume:
+\begin{enumerate}[leftmargin=*]
+\item $x_t:=F_2(H_t)\in[0,1]$ and $x_t\to x^*$ as $t\to\infty$, and $s_t$ is obtained from $x_t$ by exponential smoothing as in Section~\ref{sec:controller} (hence $s_t\to x^*$ by Lemma~\ref{lem:ema});
+\item the ordered-threshold assumptions above;
+\item $x^*$ is not exactly on a threshold: $x^*\notin \{\theta_{\uparrow}(\ell),\theta_{\downarrow}(\ell)\mid \ell=0,\ldots,L_{\max}\}$.
+\end{enumerate}
+Then there exist a level $\ell^*\in\{0,\ldots,L_{\max}\}$ and a time $T$ such that $L_t=\ell^*$ for all $t\ge T$.
+\end{theorem}
+
+\begin{proof}
+Let $s^*:=x^*$. Since $s_t\to s^*$ and $s^*$ is not on a threshold, there exist $\varepsilon>0$ and $T_0$ such that for all $t\ge T_0$,
+\[
+  s_t\in(s^*-\varepsilon,s^*+\varepsilon)
+\]
+and this interval does not intersect any threshold.
+
+We distinguish three cases.
+
+\smallskip
+\noindent\emph{Case 1: $s^*+\varepsilon\le \theta_{\downarrow}(0)$.}
+Then for all $t\ge T_0$ we have $s_t<\theta_{\downarrow}(0)\le \theta_{\downarrow}(L_t)$ whenever $L_t>0$ (by monotonicity of $\theta_{\downarrow}$), so the update rule demotes $L$ whenever it is positive.
+Hence $L_t$ reaches $0$ in at most $L_{T_0}$ steps and then remains $0$ forever.
+
+\smallskip
+\noindent\emph{Case 2: $s^*-\varepsilon\ge \theta_{\uparrow}(L_{\max})$.}
+Then for all $t\ge T_0$ we have $s_t>\theta_{\uparrow}(L_{\max})\ge \theta_{\uparrow}(L_t)$ whenever $L_t<L_{\max}$ (by monotonicity of $\theta_{\uparrow}$), so the update rule promotes $L$ until it reaches $L_{\max}$, and then it stays there.
+
+\smallskip
+\noindent\emph{Case 3: $\theta_{\downarrow}(0)< s^*-\varepsilon$ and $s^*+\varepsilon<\theta_{\uparrow}(L_{\max})$.}
+By monotonicity and the boundary condition $\theta_{\uparrow}(\ell)=\theta_{\downarrow}(\ell+1)$, the open intervals $(\theta_{\downarrow}(\ell),\theta_{\uparrow}(\ell))$ ($\ell=0,\ldots,L_{\max}$) cover $(\theta_{\downarrow}(0),\theta_{\uparrow}(L_{\max}))$ up to threshold points.
+Since $(s^*-\varepsilon,s^*+\varepsilon)$ contains no threshold, there is a unique $\ell^*$ such that
+\[
+  (s^*-\varepsilon,s^*+\varepsilon)\subset(\theta_{\downarrow}(\ell^*),\theta_{\uparrow}(\ell^*)).
+\]
+For $t\ge T_0$:
+\begin{itemize}[leftmargin=*] \setlength\itemsep{0em}
+\item If $L_t<\ell^*$, then (necessarily $\ell^*>0$) we have
+$s_t>\theta_{\downarrow}(\ell^*)=\theta_{\uparrow}(\ell^*-1)\ge \theta_{\uparrow}(L_t)$, so the update rule increases $L$.
+\item If $L_t>\ell^*$, then (necessarily $\ell^*<L_{\max}$) we have
+$s_t<\theta_{\uparrow}(\ell^*)=\theta_{\downarrow}(\ell^*+1)\le \theta_{\downarrow}(L_t)$, so the update rule decreases $L$.
+\item If $L_t=\ell^*$, then $s_t\in(\theta_{\downarrow}(\ell^*),\theta_{\uparrow}(\ell^*))$ so neither promotion nor demotion triggers and $L_{t+1}=L_t$.
+\end{itemize}
+Define $d_t:=|L_t-\ell^*|$.
+For all $t\ge T_0$ with $d_t>0$, the update rule changes $L_t$ by exactly $\pm 1$ in the direction of $\ell^*$, hence $d_{t+1}=d_t-1$.
+Since $d_t$ is a nonnegative integer, after at most $d_{T_0}$ steps we reach $d_t=0$ and then $L_t$ remains equal to $\ell^*$ forever.
+\end{proof}
+
+
+\begin{remark}[Time-to-stabilize bound]
+Once $s_t$ stays inside a threshold-free neighborhood of $x^*$ (from some $T_0$ onward), stabilization occurs after at most $|L_{T_0}-\ell^*|$ further steps.
+\end{remark}
+
+\begin{remark}[When convergence fails]
+If $s_t$ does not converge (e.g., persistent adversarial or noisy interaction), the controller may switch levels.
+This instability can be made explicit by tracking \emph{thrashing counters} (number of level switches per window) as part of $F_2$ or an auxiliary measure.
+The design goal is then not ``no switching'', but switching that is measurable and accountable.
+\end{remark}
+
+\noindent\textbf{Measurable instability (informal).}
+If the depth variable $L_t$ keeps switching between levels, this is not merely a qualitative impression: it leaves a quantitative trace in the log.
+In particular, one can count how often $L_t$ changes, either cumulatively or in a moving window.
+These counters depend only on the recorded sequence $(L_t)$, so they are directly auditable from released artifacts (e.g., Echo-Lite logs), without any appeal to ``mental states'' or model internals.
+
+\begin{definition}[Switch counters and windowed thrashing]\label{def:switchcount}
+Let $(L_t)_{t\in\N}$ be the level (depth) sequence produced by the controller.
+Define the switch indicator
+\[
+  \Delta_t :=
+  \begin{cases}
+    1 & \text{if } t\ge 1 \text{ and } L_t\neq L_{t-1},\\
+    0 & \text{otherwise,}
+  \end{cases}
+\]
+the cumulative switch count
+\[
+  S_t := \sum_{i=1}^{t}\Delta_i,
+\]
+and, for a window length $w\ge 1$, the windowed switch rate (``thrashing'')
+\[
+  q^{(w)}_t := \frac{1}{w}\sum_{i=\max\{1,t-w+1\}}^{t}\Delta_i \in [0,1].
+\]
+\end{definition}
+
+\begin{lemma}[Stability versus switch-count growth]\label{lem:switchcount}
+The following are equivalent:\smallskip\\
+1. the level sequence $(L_t)$ is eventually constant (there exists $T$ such that $L_t=L_T$ for all $t\ge T$);\\
+2. the cumulative switch count $(S_t)$ is bounded (equivalently, $S_t$ is eventually constant).\smallskip\\
+Moreover, if $(L_t)$ is eventually constant then for every fixed window length $w$ we have $q^{(w)}_t\to 0$ as $t\to\infty$.
+If $(L_t)$ is not eventually constant, then $S_t\to\infty$ and thus instability is explicitly measurable from the log.
+\end{lemma}
+
+\begin{proof}
+If $(L_t)$ is eventually constant, then $\Delta_t=0$ for all sufficiently large $t$, hence $S_t$ stops increasing and is bounded; consequently each window contains eventually no switches, so $q^{(w)}_t\to 0$.
+Conversely, if $(L_t)$ is not eventually constant, then $L_t\neq L_{t-1}$ for infinitely many $t$, so $\Delta_t=1$ infinitely often and $S_t\to\infty$.
+\end{proof}
+
+\section{Level 16+: a multi-agent extension with decentralized oversight}\label{sec:level16}
+If multiple human--model processes interact (including open-source deployments), a single central arbiter becomes a point of failure.
+A level 16+ extension models a network of agents and decentralized oversight.\smallskip\\
+Let $A$ be a set of agents (humans, models, or hybrid teams).
+An event log records tuples \newline[4] $e=(src,dst,msg,t,meta)$.
+A set of independent supervisors $\Omega=\{\omega_1,\ldots,\omega_k\}$ analyze the log and return decisions/votes (allow/deny, recommended $L$, risk estimates, threshold adjustments).
+An aggregator combines votes (e.g., weighted majority or conservative intersection of allowed actions).\smallskip\\
+In open-source settings, differentiation (Level~15) requires identity anchors:
+each instance should expose provenance metadata (artifact hash, version, signature, run policy) so that audits can attribute ``who said what''.\smallskip\\
+For tamper-evidence and public auditability, one can build on hash-chain and Merkle-tree commitments \cite{Merkle1988} and transparency-log designs \cite{RFC6962}, as well as cryptographic techniques for secure audit logging on untrusted machines \cite{SchneierKelsey1999}.
+For decentralization patterns (timestamping, replicated agreement, and identity anchoring), blockchain-style designs provide one concrete reference point \cite{Nakamoto2008}, while decentralized identifier standards offer a framework for portable identity \cite{W3CDID2022}.
+
+\ifblinded
+\section{Artifacts and supplementary material}\label{sec:artifact}
+\else
+\section{Artifact: \textsc{Echo-Lite} Toolkit for Provenance and Oversight (Level 15/16+)}\label{sec:artifact}
+\fi
+
+\ifblinded
+\noindent\textbf{Supplementary material for review.} \BlindedArtifactStatement
+
+\noindent\textbf{Integrity.} The supplementary bundle includes a hash ledger and a bundle hash. For strict double-blind review, the bundle hash is provided inside the supplementary package (not in the main PDF).
+
+\noindent\textbf{Scope.}
+The supplementary artifact bundle implements the auditability/provenance layer corresponding to Level~15 (Section~\ref{sec:level15}) and a lightweight oversight scaffold for Level~16+ (Section~\ref{sec:level16}).
+It does \emph{not} include an implementation of the hysteresis depth controller (Section~\ref{sec:controller}) nor simulations; these are provided separately (or will be released as a separate module/repository).
+
+\else
+\subsection*{Open-source toolkit. Scope note (non-coercive).} The artifact is designed for voluntary, auditable collaboration and provenance. It is \emph{not} an interrogation, surveillance, or coercion tool.
+The \textsc{Echo-Lite} project provides a public, self-verifying pack (protocol templates + SHA-256 ledger + fingerprint) and a simple CLI for hashing, redaction, and integrity checking.
+It implements the auditability/provenance layer corresponding to Level~15 (Section~\ref{sec:level15}) and a lightweight governance scaffold for Level~16+ (Section~\ref{sec:level16}).
+\subsection*{Repository}
+Opensource repository, Public kit bundle, and Rel. fingerprint SHA-256 \cite{EchoLite2026}: 
+\begin{center} \url{\RepoURL}\\
+\url{\PublicKitURL}\\
+\texttt{\ArtifactHash}.   \end{center}
+\subsection*{Relation to the hysteresis controller.}
+Echo-Lite includes a baseline implementation of the smoothing+hysteresis depth-gating idea (tooling support for $L_t$ and a toy simulator; see \texttt{tools/tools/echo\_ht\_report.py} and \linebreak[4]\texttt{tools/tools/echo\_hysteresis\_sim.py}).
+The paper's controller remains a conceptual specification; projects may refine thresholds, the credibility signal ($F_2$), and validation procedures depending on domain and risk.
+\section{Discussion and limitations}
+\begin{itemize}[leftmargin=*]\setlength\itemsep{-0.3em}
+\item \textbf{Not a psychological theory.} \ArchLevels{} is an interface for semantics and control, not a claim about minds.
+\item \textbf{Operationalization is key.} Concrete definitions of $F_2$, $\delta$, and $O_k$ determine empirical usefulness.
+\item \textbf{Meta-operators are templates.} Levels~10--14 specify where higher-order gating signals live; concrete estimators and empirical validation are left as future work.
+\item \textbf{Security and policy.} $F_1$ may force low levels regardless of credibility; this is intended.
+\item \textbf{Implementation status.}
+\ifblinded
+The released artifact implements the \textbf{provenance and governance layer} (Levels~15--16+) and includes a baseline for depth-gating (smoothing + hysteresis) and reporting over \(H_t\) logs.
+The meta-operators (Levels~10--14) are provided as skeletons/placeholders and remain future work.
+\else
+The released artifact (\textsc{Echo-Lite}) implements the \textbf{provenance and governance layer} (Levels~15--16+) and includes a baseline for depth-gating (smoothing + hysteresis) and reporting over \(H_t\) logs.
+The meta-operators (Levels~10--14) are provided as skeletons/placeholders and remain future work.
+Empirical validation of \(F_2\) and the meta-operators also remains future work.
+\fi
+\item \textbf{Blinding vs. openness tension.} The artifact-commitment approach aims to preserve both double-blind norms and reproducibility.
+\end{itemize}
+
+\section*{Statements and Declarations}
+\ifblinded
+To preserve double-blind review, statements and declarations (funding, competing interests, data/code availability, etc.) are provided on a separate title page.
+\else
+\noindent\textbf{Competing interests:} The author declares no competing interests.\\
+\textbf{Funding:} This work was supported by the National Science Centre, Poland,\linebreak[4] grant no.\ UMO-2023/49/B/HS1/01732.\\
+\textbf{Data availability:} Not applicable.\\
+\textbf{Code availability:} Reference toolkit and public kit are available at \begin{center} \url{\RepoURL} \\
+\url{\PublicKitURL}.
+\end{center}
+\fi
+\ifblinded
+\section*{Acknowledgments}
+Omitted for double-blind review.
+
+\else
+\section*{Acknowledgments}
+I acknowledge the use of an LLM-based \textsf{AI} ``Echo'' for support (structuring, language polishing, and consistency checks and more). Interaction artifacts were recorded in a user-maintained, hash-anchored ledger to support provenance and later verification. The author takes full responsibility for the content.
+
+\fi
+
+\fi
+
+\begin{small}
+\begin{thebibliography}{99}\setlength\itemsep{0.2em}
+
+% --- Alphabetized (by first author / group), with natbib author–year labels ---
+
+\bibitem[Bai et~al.(2022)]{BaiEtAl2022}
+Y.~Bai et~al. (2022).
+\newblock Constitutional AI: harmlessness from AI feedback.
+\newblock \emph{arXiv preprint}.
+
+\bibitem[Beer et~al.(2014)]{BeerFiskRogers2014}
+J.~M. Beer, A.~D. Fisk, and W.~A. Rogers. (2014).
+\newblock Toward a framework for levels of robot autonomy in human--robot interaction.
+\newblock \emph{Journal of Human--Robot Interaction}, 3(2):74--99.
+\newblock \url{https://doi.org/10.5898/JHRI.3.2.Beer}
+
+\bibitem[Blackburn et~al.(2001)]{Blackburn2001}
+P.~Blackburn, M.~de~Rijke, and Y.~Venema. (2001).
+\newblock \emph{Modal Logic}.
+\newblock Cambridge University Press.
+
+\bibitem[Cross and Ramsey(2021)]{CrossRamsey2021}
+E.~S. Cross and R.~Ramsey. (2021).
+\newblock Mind meets machine: toward a cognitive science of human--machine interactions.
+\newblock \emph{Trends in Cognitive Sciences}, 25(3):200--212.
+\newblock \url{https://doi.org/10.1016/j.tics.2020.11.009}
+
+\bibitem[Demri, Goranko, and Lange(2016)]{DemriGorankoLange2016}
+S.~Demri, V.~Goranko, and M.~Lange. (2016).
+\newblock \emph{Temporal Logics in Computer Science}.
+\newblock Cambridge University Press.
+
+
+\bibitem[Fagin et~al.(1995)]{Fagin1995}
+R.~Fagin, J.~Y. Halpern, Y.~Moses, and M.~Y. Vardi. (1995).
+\newblock \emph{Reasoning About Knowledge}.
+\newblock MIT Press.
+
+\bibitem[Gebru et~al.(2021)]{GebruEtAl2018}
+T.~Gebru, J.~Morgenstern, B.~Vecchione, J.~W. Vaughan, H.~Wallach, H.~Daum\'e~III, and K.~Crawford. (2021).
+\newblock Datasheets for datasets.
+\newblock \emph{Communications of the ACM}, 64(12):86--92.
+\newblock \url{https://doi.org/10.1145/3458723}
+
+
+\bibitem[Goranko and \L{}yczak(2026)]{GorankoLyczakCBT2026}
+V.~Goranko and M.~\L{}yczak. (2026).
+\newblock \emph{Temporal Structures with Cyclic Branching Time}.
+\newblock (in preparation).
+
+
+\bibitem[Halpern and Moses(1990)]{HalpernMoses1990}
+J.~Y. Halpern and Y.~Moses. (1990).
+\newblock Knowledge and common knowledge in a distributed environment.
+\newblock \emph{Journal of the ACM}, 37(3):549--587.
+
+\bibitem[Harel et~al.(2000)]{Harel2000}
+D.~Harel, D.~Kozen, and J.~Tiuryn. (2000).
+\newblock \emph{Dynamic Logic}.
+\newblock MIT Press.
+
+\bibitem[Hoff and Bashir(2015)]{HoffBashir2015}
+K.~A. Hoff and M.~Bashir. (2015).
+\newblock Trust in automation: integrating empirical evidence on factors that influence trust.
+\newblock \emph{Human Factors}, 57(3):407--434.
+\newblock \url{https://doi.org/10.1177/0018720814547570}
+
+\bibitem[Kripke(1963)]{Kripke1963}
+S.~A. Kripke. (1963).
+\newblock Semantical considerations on modal logic.
+\newblock In \emph{Proceedings of a Colloquium on Modal and Many-valued Logics},
+  \emph{Acta Philosophica Fennica} 16, 83--94.
+
+\bibitem[Laurie et~al.(2013)]{RFC6962}
+B.~Laurie, A.~Langley, and E.~Kasper. (2013).
+\newblock \emph{Certificate Transparency}.
+\newblock RFC 6962.
+\newblock \url{https://www.rfc-editor.org/rfc/rfc6962.html}
+
+\bibitem[Lee and See(2004)]{LeeSee2004}
+J.~D. Lee and K.~A. See. (2004).
+\newblock Trust in automation: designing for appropriate reliance.
+\newblock \emph{Human Factors}, 46(1):50--80.
+\newblock \url{https://doi.org/10.1518/hfes.46.1.50_30392}
+
+\bibitem[Liberzon(2003)]{Liberzon2003}
+D.~Liberzon. (2003).
+\newblock \emph{Switching in Systems and Control}.
+\newblock Birkh\"auser.
+
+\bibitem[Echo-Lite Project(2026)]{EchoLite2026}
+M.~\L{}yczak. (2026).
+\newblock \emph{Echo-Lite (repository and public kit)}.
+\newblock Repository: \url{\RepoURL}. Public kit: \url{\PublicKitURL}.
+
+\bibitem[Merkle(1988)]{Merkle1988}
+R.~C. Merkle. (1988).
+\newblock A digital signature based on a conventional encryption function.
+\newblock In \emph{Advances in Cryptology --- CRYPTO '87}, LNCS 293, 369--378. Springer.
+\newblock \url{https://doi.org/10.1007/3-540-48184-2_32}
+
+\bibitem[Mitchell et~al.(2019)]{MitchellEtAl2019}
+M.~Mitchell, S.~Wu, A.~Zaldivar, P.~Barnes, L.~Vasserman, B.~Hutchinson, E.~Spitzer, I.~D. Raji, and T.~Gebru. (2019).
+\newblock Model cards for model reporting.
+\newblock In \emph{Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)}, 220--229.
+\newblock \url{https://doi.org/10.1145/3287560.3287596}
+
+\bibitem[Nakamoto(2008)]{Nakamoto2008}
+S.~Nakamoto. (2008).
+\newblock \emph{Bitcoin: A Peer-to-Peer Electronic Cash System}.
+\newblock \url{https://bitcoin.org/bitcoin.pdf}
+
+\bibitem[Newman et~al.(2022)]{NewmanEtAl2022Sigstore}
+Z.~Newman, J.~Speed Meyers, and S.~Torres-Arias. (2022).
+\newblock Sigstore: software signing for everybody.
+\newblock In \emph{Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS '22)}, 2353--2367.
+\newblock \url{https://doi.org/10.1145/3548606.3560596}
+
+\bibitem[OpenSSF(2023)]{OpenSSF2023SLSA}
+OpenSSF. (2023).
+\newblock \emph{Supply-chain Levels for Software Artifacts (SLSA)}, version 1.0.
+\newblock \url{https://slsa.dev/}
+
+\bibitem[Oruche et~al.(2025)]{OrucheEtAl2025}
+R.~Oruche, S.~K. Goruganthu, R.~Akula, X.~Cheng, A.~M. Goni, B.~W. Shibo, K.~Kee, M.~Zampieri, and P.~Calyam. (2025).
+\newblock A survey on the recent advancements in human-centered dialog systems.
+\newblock \emph{ACM Computing Surveys}, 57(10):1--36.
+\newblock \url{https://doi.org/10.1145/3729220}
+
+\bibitem[Ouyang et~al.(2022)]{OuyangEtAl2022}
+L.~Ouyang, J.~Wu, X.~Jiang, D.~Almeida, C.~L. Wainwright, P.~Mishkin, C.~Zhang, S.~Agarwal, K.~Slama, A.~Ray, J.~Schulman, J.~Hilton, F.~Kelton, L.~Miller, M.~Simens, A.~Askell, P.~Welinder, P.~Christiano, J.~Leike, and R.~Lowe. (2022).
+\newblock Training language models to follow instructions with human feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[Parasuraman et~al.(2000)]{Parasuraman2000}
+R.~Parasuraman, T.~B. Sheridan, and C.~D. Wickens. (2000).
+\newblock A model for types and levels of human interaction with automation.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics---Part A: Systems and Humans}, 30(3):286--297.
+\newblock \url{https://doi.org/10.1109/3468.844354}
+
+\bibitem[Schneier and Kelsey(1999)]{SchneierKelsey1999}
+B.~Schneier and J.~Kelsey. (1999).
+\newblock Secure audit logs to support computer forensics.
+\newblock \emph{ACM Transactions on Information and System Security},
+  2(2):159--176.
+
+\bibitem[Sheridan and Verplank(1978)]{SheridanVerplank1978}
+T.~B. Sheridan and W.~L. Verplank. (1978).
+\newblock \emph{Human and Computer Control of Undersea Teleoperators}.
+\newblock Man--Machine Systems Laboratory Report, MIT.
+
+\bibitem[Torres-Arias et~al.(2019)]{TorresArias2019InToto}
+S.~Torres-Arias, H.~Afzali, T.~K. Kuppusamy, R.~Curtmola, and J.~Cappos. (2019).
+\newblock in-toto: providing farm-to-table guarantees for bits and bytes.
+\newblock In \emph{Proceedings of the 28th USENIX Security Symposium (USENIX Security '19)}, 1393--1410.
+
+\bibitem[The Update Framework(2026)]{TUFSpec2026}
+The Update Framework. (2026).
+\newblock \emph{The Update Framework Specification (TUF)}, latest version (accessed 11 February 2026).
+\newblock \url{https://theupdateframework.github.io/specification/latest/}
+
+\bibitem[van Benthem(2011)]{Benthem2011}
+J.~van Benthem. (2011).
+\newblock \emph{Logical Dynamics of Information and Interaction}.
+\newblock Cambridge University Press.
+
+\bibitem[W3C DID Working Group(2022)]{W3CDID2022}
+W3C Decentralized Identifier Working Group. (2022).
+\newblock \emph{Decentralized Identifiers (DIDs) v1.0}.
+\newblock W3C Recommendation.
+\newblock \url{https://www.w3.org/TR/did-core/}
+
+\end{thebibliography}
+\end{small}
+
+\end{document}

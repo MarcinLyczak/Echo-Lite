@@ -1,8 +1,7 @@
-name: ci
+name: Echo-Lite CI
 
 on:
   push:
-    branches: [ "main", "master" ]
   pull_request:
 
 jobs:
@@ -12,11 +11,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Python syntax check
-        run: |
-          python3 -m py_compile \
-            tools/tools/*.py
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
 
-      - name: Verify PUBLIC_PACK integrity
+      - name: Public pack verification
         run: |
           bash scripts/verify_public_pack.sh
+
+      - name: Validate example H_t logs
+        run: |
+          python3 tools/tools/echo_ht_validate.py tools/examples/ECHO_Ht__seed__2026-01-31.jsonl --lmax 5
+          python3 tools/tools/echo_ht_validate.py Ht_pair.jsonl --lmax 5 --profile autolog
+
+      - name: Verify hash chain in PAIR example
+        run: |
+          python3 tools/tools/echo_msg_hash.py verify --in Ht_pair.jsonl

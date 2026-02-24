@@ -1,0 +1,1 @@
+placeholder: private vault structure example

@@ -4,6 +4,19 @@
 
 Echo‑Lite provides an operational, public‑safe, tamper‑evident workflow for human–AI work when context can be lost (session resets, fragmented threads, tool changes). Instead of relying on “memory”, it anchors collaboration to artefacts: a self‑verifying public pack (protocol/specs + SHA‑256 ledger + fingerprint) plus an optional link to private evidence via ciphertext hashes (anchors).
 
+## What this is (and what it is not)
+
+ECHO Lite is a protocol + tooling for **auditable, decentralized human↔AI collaboration** that remains verifiable even when a single platform resets history, changes policies, or silently edits logs.
+
+**Not an interrogation tool.**  
+ECHO Lite is not designed for coercion, surveillance, “questioning”, or extracting confessions from people. It is meant for voluntary, transparent collaboration with integrity proofs.
+
+See:
+- `docs/LEVELS_7.md` — the 7-level operational maturity model
+- `docs/USE_POLICY.md` — non-coercive use policy and boundaries
+- `docs/DEPLOYMENT.md` — deployment requirements (tests, backups, time anchors)
+- `docs/GOVERNANCE.md` — roles: maintainers, release manager, time-anchor operator, liaison, foundation model
+
 ## Contribution (what this repo adds)
 
 Unlike audit‑trail proposals that focus on logging alone, Echo‑Lite focuses on the missing operational layer:
@@ -55,3 +68,20 @@ Polish README: `README.pl.md`
 
 ## CI
 This repo ships a GitHub Actions workflow that verifies PUBLIC_PACK integrity on PRs/pushes (`.github/workflows/ci.yml`).
+
+
+## Documentation (where to start)
+
+
+- Artefact map: `docs/ARTIFACT_INDEX.md`
+- Case studies: `docs/CASE_STUDIES/`
+- Transcripts policy: `docs/TRANSCRIPTS_POLICY.md` (keep raw transcripts private)
+- Start: `docs/START_HERE.md`
+- Design note (meta‑operator coupling): `docs/COUPLING_NOTES.md`
+- Authorship proof / commit‑reveal: `docs/AUTHORSHIP_EVIDENCE.md`
+- Timeline (draft): `docs/TIMELINE.md`
+- Third‑party artefacts/licences: `THIRD_PARTY_NOTICES.md`
+- Acknowledgements: `docs/ACKNOWLEDGEMENTS.md`
+- Provenance + sign-off (who approved what): `docs/PROVENANCE_AND_SIGNOFF.md`
+- Heritage (optional, may be kept private): `tools/docs/heritage/README.md` (includes stylized historical artefacts; publish hashes only if needed)
+

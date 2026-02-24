@@ -4,6 +4,19 @@
 
 Echo‑Lite to operacyjny, publicznie bezpieczny workflow do pracy człowiek–AI wtedy, gdy kontekst potrafi się rwać (reset sesji, rozproszone wątki, zmiana narzędzi). Zamiast polegać na “pamięci”, kotwiczy współpracę w artefaktach: publicznej, samoweryfikującej paczce (protokół/specyfikacja + ledger SHA‑256 + fingerprint) oraz opcjonalnym powiązaniu z prywatnymi dowodami przez hashe ciphertextu.
 
+## Czym to jest (i czym nie jest)
+
+Echo‑Lite to protokół + narzędzia do **uczciwej, audytowalnej, zdecentralizowanej współpracy człowiek↔AI**, odpornej na “resety” historii, zmiany polityk i ciche podmiany logów na pojedynczej platformie.
+
+**To nie jest narzędzie do przesłuchań.**  
+Echo‑Lite nie jest projektowane do przymusu, inwigilacji, „wypytywania” ani wyciągania zeznań. Zakłada współpracę dobrowolną, transparentną i weryfikowalną.
+
+Zobacz:
+- `docs/LEVELS_7.md` — 7‑poziomowy model dojrzałości wdrożenia
+- `docs/USE_POLICY.md` — polityka użycia (bez przymusu)
+- `docs/DEPLOYMENT.md` — wymagania wdrożeniowe (testy, kopie, kotwice czasu)
+- `docs/GOVERNANCE.md` — role i minimum governance (release, kotwice czasu, łącznik, fundacja)
+
 ## Wkład (co to repo daje)
 
 W odróżnieniu od podejść, które kończą się na samym logowaniu, Echo‑Lite domyka brakującą warstwę operacyjną:
@@ -18,6 +31,23 @@ Repo dostarcza szablony i strukturę referencyjną, żeby bezpieczna publikacja 
 Echo‑Lite jest blisko idei nienaruszalnych rejestrów i transparency logs oraz propozycji “audit trails” dla LLM. My skupiamy się na warstwie operacyjnej: wersjonowaniu, redakcji i kotwiczeniu dowodów w realnej, zdecentralizowanej współpracy.
 
 ---
+
+
+## Dokumentacja (od czego zacząć)
+
+
+- Mapa artefaktów: `docs/ARTIFACT_INDEX.pl.md`
+- Case studies: `docs/CASE_STUDIES/`
+- Polityka transkryptów: `docs/TRANSCRIPTS_POLICY.pl.md` (surowe transkrypty prywatnie)
+- Start: `docs/START_HERE.pl.md`
+- Notatka projektowa (meta‑operator coupling): `docs/COUPLING_NOTES.pl.md`
+- Dowód autorstwa / commit‑reveal: `docs/AUTHORSHIP_EVIDENCE.pl.md`
+- Oś czasu (szkic): `docs/TIMELINE.pl.md`
+- Atrybucje/licencje treści zewnętrznych: `THIRD_PARTY_NOTICES.pl.md`
+- Podziękowania: `docs/ACKNOWLEDGEMENTS.pl.md`
+- Pochodzenie + sign-off (kto zatwierdził co): `docs/PROVENANCE_AND_SIGNOFF.pl.md`
+- Heritage (opcjonalne, możesz trzymać prywatnie): `tools/docs/heritage/README.md` (stylizowane artefakty historyczne; w razie potrzeby publikuj tylko hashe)
+
 
 ## Struktura repo
 

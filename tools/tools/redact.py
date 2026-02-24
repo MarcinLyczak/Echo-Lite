@@ -12,9 +12,9 @@ Optionally, you can pass a `--rules` file with extra regex replacements, one per
 Lines starting with `#` are ignored.
 
 Usage:
-  python3 tools/redact.py in.txt > out.txt
-  cat in.txt | python3 tools/redact.py - > out.txt
-  python3 tools/redact.py in.txt --rules rules.txt > out.txt
+  python3 tools/tools/redact.py in.txt > out.txt
+  cat in.txt | python3 tools/tools/redact.py - > out.txt
+  python3 tools/tools/redact.py in.txt --rules rules.txt > out.txt
 """
 
 from __future__ import annotations

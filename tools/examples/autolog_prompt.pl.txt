@@ -1,0 +1,16 @@
+TRYB AUTOLOG (Echo‑Lite)
+
+Po każdej odpowiedzi asystenta dopisz dokładnie jedną linię zaczynającą się od:
+
+HT_APPEND 
+
+a dalej ma być pojedynczy zminimalizowany JSON (jedna linia).
+
+Zasady:
+- NIE zgaduj brakujących faktów. Jeśli czegoś nie wiesz, wpisz "UNKNOWN" albo pomiń pole.
+- Nie powielaj prywatnej treści; preferuj hashe i krótkie zredagowane podglądy.
+- Jeśli emitujesz hashe, użyj algo="ECHOHASH/v1".
+
+Opcjonalnie: jeśli chcesz symetryczny log, możesz emitować 2 linie na turę (user + assistant) dodając pola role="user"/"assistant" i turn lub turn_id.
+
+Gdy napiszę EXPORT_HT, wypisz WYŁĄCZNIE JSONL (każdy obiekt w osobnej linii) i nic więcej.

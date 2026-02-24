@@ -1,0 +1,15 @@
+# Never commit plaintext evidence here
+*.txt
+*.md.private
+*.pdf.private
+*.json.private
+*.zip.private
+*.tar.private
+*.zst.private
+*.tar.zst
+*.zip
+# (Encrypted artefacts are OK)
+
+# Private metadata (keep out of public releases)
+_private/
+
