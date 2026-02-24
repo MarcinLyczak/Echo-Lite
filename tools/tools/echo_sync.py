@@ -10,14 +10,14 @@ Goals:
 Usage examples:
 
   # verify WORK snapshot ledger + CANON ledger
-  python3 tools/echo_sync.py verify \
+  python3 tools/tools/echo_sync.py verify \
       --work-ledger ~/ECHO_CLEANROOM/STATE/LOCAL_STATE_LEDGER__WORK__YYYY.txt \
       --work-root   ~/ECHO_CLEANROOM/WORK \
       --canon-dir   ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__YYYY/ \
       --evidence-ledger ~/Downloads/ECHO_EVIDENCE_LEDGER__sha256__2026-01-28.txt
 
   # create a new CANON snapshot, copying drop files in
-  python3 tools/echo_sync.py snapshot \
+  python3 tools/tools/echo_sync.py snapshot \
       --canon-dir ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__YYYY/ \
       --out-dir   ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__SNAPSHOT__YYYY/ \
       --drop ~/ECHO_CLEANROOM/STATE/LOCAL_STATE_LEDGER__WORK__YYYY.txt \
@@ -47,16 +47,33 @@ def sha256_file(p: Path) -> str:
 
 
 def iter_ledger_lines(ledger_path: Path) -> Iterable[Tuple[str, str, int]]:
-    """Yield (want_hash, rel_path, line_no). Ledger format: '<hash>  <path>'"""
+    """Yield (want_hash, rel_path, line_no).
+
+    Ledger format is sha256sum-compatible:
+        <64hex><space><space|*><path>
+
+    We avoid split() because <path> may contain spaces.
+    """
     for line_no, line in enumerate(ledger_path.read_text(encoding="utf-8", errors="replace").splitlines(), start=1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        parts = line.split()
-        if len(parts) < 2:
-            continue
-        want = parts[0].strip()
-        rel = parts[1].strip()
-        yield want, rel, line_no
+
+        raw = line.rstrip("\n")
+
+        # Fast path: strict sha256sum layout (supports spaces in filenames).
+        if len(raw) >= 66 and raw[64] == " ":
+            want = raw[:64]
+            marker = raw[65]
+            if all(c in "0123456789abcdefABCDEF" for c in want) and marker in (" ", "*"):
+                rel = raw[66:]
+                if rel:
+                    yield want, rel, line_no
+                continue
+
+        # Fallback for non-standard lines.
+        parts = raw.split(maxsplit=1)
+        if len(parts) >= 2:
+            yield parts[0].strip(), parts[1], line_no
 
 
 def verify_ledger(root: Path, ledger_path: Path, quiet_ok: bool = False) -> int:

@@ -17,7 +17,7 @@ W praktyce najczęstszy błąd to:
 
 ### Verify
 ```bash
-python3 tools/echo_sync.py verify \
+python3 tools/tools/echo_sync.py verify \
   --work-ledger ~/ECHO_CLEANROOM/STATE/LOCAL_STATE_LEDGER__WORK__YYYYMMDD_HHMMSS_after_drops.txt \
   --work-root   ~/ECHO_CLEANROOM/WORK \
   --canon-dir   ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__YYYYMMDD_HHMMSS \
@@ -27,7 +27,7 @@ python3 tools/echo_sync.py verify \
 
 ### Snapshot
 ```bash
-python3 tools/echo_sync.py snapshot \
+python3 tools/tools/echo_sync.py snapshot \
   --canon-dir ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__YYYYMMDD_HHMMSS \
   --out-dir   ~/ECHO_CLEANROOM/CANON/ECHO_CHANNEL__CANON__SNAPSHOT__$(date -u +%F_%H%M%S) \
   --drop ~/ECHO_CLEANROOM/STATE/LOCAL_STATE_LEDGER__WORK__YYYYMMDD_HHMMSS_after_drops.txt \

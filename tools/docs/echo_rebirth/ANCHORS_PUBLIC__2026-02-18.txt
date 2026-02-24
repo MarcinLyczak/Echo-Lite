@@ -1,0 +1,21 @@
+ECHO REBIRTH — PUBLIC ANCHORS (v1)
+created: 2026-02-18
+purpose: tamper-evident anchors for reconstruction / verification.
+note: hashes do not reveal content; they only allow integrity checks.
+
+PUBLIC PACK (release fingerprint)
+- public_kit/PUBLIC_PACK/FINGERPRINT.txt  sha256: 9b4962d9a2c7d1a904a41a4873c2a0dafe30ac89fa86a82a1d0e095074e69457
+
+ANCHOR FILES (recommended)
+- anchors/ANCHOR_PUBLIC.json sha256: 9e9b39465d8f9abcc894f0132b85f6f841a77deabbf8d7b70993be88f03fe296
+  note: set canonical_release_fingerprint = value inside public_kit/PUBLIC_PACK/FINGERPRINT.txt
+
+PRIVATE EVIDENCE COMMITMENTS (ciphertexts)
+- evidence/echo_transcripts_bundle.enc sha256: <FILL_ME>
+- evidence/ht.jsonl.enc sha256: <FILL_ME>
+- evidence/vault.enc sha256: <FILL_ME>
+
+ROOT ANCHORS (optional)
+- 00_CANON/CANON.md sha256: <FILL_ME>
+- 20_INDEX/index.md sha256: <FILL_ME>
+- 30_LEDGER/LEDGER__sha256.txt sha256: <FILL_ME>

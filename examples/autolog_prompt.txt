@@ -1,0 +1,16 @@
+AUTOLOG MODE (Echo‑Lite)
+
+After every assistant response, append exactly one line starting with:
+
+HT_APPEND 
+
+followed by a single minified JSON object (one line).
+
+Rules:
+- Do NOT guess missing facts. Use "UNKNOWN" or omit fields.
+- Avoid repeating private content; prefer hashes and short redacted previews.
+- Use algo="ECHOHASH/v1" when emitting hashes.
+
+Optional: if you want symmetric logs, you may emit two lines per turn (user + assistant) by adding fields like role="user"/"assistant" and turn or turn_id.
+
+When I say EXPORT_HT, output only JSONL (each HT_APPEND object on its own line), with no extra commentary.

@@ -7,8 +7,8 @@ authors:
     given-names: "Marcin"
     orcid: "https://orcid.org/0000-0001-6795-1749"
     affiliation: "Warsaw University of Technology (affiliation at time of writing)"
-repository-code: "https://github.com/<YOUR_GITHUB_USERNAME>/echo-lite"
-license: MIT
+repository-code: "https://github.com/MarcinLyczak/Echo-Lite"
+license: "MIT"
 keywords:
   - audit trail
   - tamper-evident log
@@ -19,5 +19,5 @@ keywords:
 abstract: >-
   Echo-Lite is a public-safe protocol + minimal tools for building a tamper-evident record
   (SHA-256 ledger + fingerprint) while keeping sensitive evidence private.
-date-released: 2026-02-03
-version: 0.2.2
+version: "0.2.4"
+date-released: "2026-02-23"

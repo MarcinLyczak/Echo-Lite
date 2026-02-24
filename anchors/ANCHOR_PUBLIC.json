@@ -1,0 +1,14 @@
+{
+  "canonical_release_fingerprint": "8ea1d6cbbf62a5b7320bda27d31b116ece46e9b031b02b1514c6b9c93ac61d98",
+  "ciphertext_hashes": {
+    "echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg": "c6a20fd6bd4884cc7b4649af1ec43cce9847e0b4a3f231c0652b78f7463ebffd"
+  },
+  "ciphertext_hashes_todo": [
+    "ht.jsonl.enc (ciphertext sha256)",
+    "vault.enc (ciphertext sha256)"
+  ],
+  "created": "2026-02-19",
+  "notes": "Publish ciphertext hashes only. Keep plaintext + keys private. echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg is currently a GPG symmetric ciphertext (AES256). Fill remaining TODO values as you generate other bundles.\n\nNote: This is a public anchor. Do not publish decryption keys. For private evidence metadata, keep `evidence/_private/` out of public releases.",
+  "protocol_version": "echo-lite-v0.2.3",
+  "schema": "echo-anchor-public/v1"
+}

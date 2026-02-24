@@ -1,0 +1,20 @@
+{
+  "ciphertext": {
+    "encryption": {
+      "cipher_algo": "AES256",
+      "mode": "symmetric",
+      "tool": "gpg"
+    },
+    "filename": "echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg",
+    "sha256": "c6a20fd6bd4884cc7b4649af1ec43cce9847e0b4a3f231c0652b78f7463ebffd",
+    "size_bytes": 50948772
+  },
+  "created_utc": "2026-02-19T01:09:23Z",
+  "label": "chat transcripts commitment (private)",
+  "notes": "This file commits (via ciphertext SHA-256) to a private archive of chat transcripts. Do not publish decryption keys/passwords.",
+  "schema": "echo-evidence/v1",
+  "source": {
+    "kind": "private_archive",
+    "notes": "Details withheld in public copy; see private vault if needed."
+  }
+}

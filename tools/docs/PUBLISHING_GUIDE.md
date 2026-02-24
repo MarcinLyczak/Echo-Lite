@@ -17,7 +17,7 @@ Recommended layout on disk:
 The tools can work on the private vault by passing paths explicitly, e.g.:
 
 ```bash
-python3 tools/echo_ledger.py make ~/ECHO_VAULT_PRIVATE --out ~/ECHO_VAULT_PRIVATE/30_LEDGER/LEDGER__sha256.txt
+python3 tools/tools/echo_ledger.py make ~/ECHO_VAULT_PRIVATE --out ~/ECHO_VAULT_PRIVATE/30_LEDGER/LEDGER__sha256.txt
 ```
 
 ## What to publish (safe)
@@ -53,7 +53,7 @@ If you want to show that an artefact exists (e.g. an NDA from March) without pub
 Use **stack packs** (see `docs/STACKING_ALGORITHM.md`):
 
 ```bash
-python3 tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
+python3 tools/tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
 ```
 
 Then review `stacks/demo/10_redacted.txt` manually, and only commit what is safe.

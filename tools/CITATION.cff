@@ -6,8 +6,8 @@ authors:
   - family-names: "Łyczak"
     given-names: "Marcin"
     affiliation: "Warsaw University of Technology (affiliation at time of writing)"
-repository-code: "https://github.com/<YOUR_GITHUB_USERNAME>/echo-lite-tools"
-license: MIT
+repository-code: "https://github.com/MarcinLyczak/Echo-Lite"
+license: "MIT"
 keywords:
   - audit trail
   - tamper-evident log
@@ -19,5 +19,5 @@ keywords:
 abstract: >-
   Minimal CLI tools for an Echo-Lite workflow: a tamper-evident session log (H_t),
   lightweight risk/level tracking, and SHA-256 ledger generation/verification.
-date-released: 2026-02-02
-version: 0.1.4
+version: "0.1.5"
+date-released: "2026-02-18"

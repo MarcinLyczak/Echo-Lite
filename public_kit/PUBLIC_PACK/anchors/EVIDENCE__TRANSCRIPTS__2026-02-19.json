@@ -1,0 +1,11 @@
+{
+  "schema": "echo-public-pack-anchor/v1",
+  "created_utc": "2026-02-19T01:09:47Z",
+  "kind": "evidence",
+  "label": "chat transcripts commitment (ciphertext SHA-256)",
+  "ciphertext_sha256": "c6a20fd6bd4884cc7b4649af1ec43cce9847e0b4a3f231c0652b78f7463ebffd",
+  "ciphertext_filename": "echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.gpg",
+  "encryption": "gpg-symmetric-aes256",
+  "public_meta": "evidence/echo_transcripts_bundle__CHATGPT_MD_20260210_144707__2026-02-19.zip.meta.json",
+  "notes": "This anchor binds the PUBLIC_PACK fingerprint to a private transcripts archive via ciphertext hash. Keep plaintext + passphrase private."
+}

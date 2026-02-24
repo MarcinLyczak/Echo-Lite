@@ -1,0 +1,16 @@
+# RELEASE_SIGNOFFS.jsonl (template)
+#
+# One JSON object per line. Treat as append-only.
+# Purpose: record WHO reviewed/approved WHICH release artefact.
+#
+# Minimal recommended fields:
+# - ts: ISO-8601 UTC timestamp
+# - fingerprint: public_kit/PUBLIC_PACK/FINGERPRINT.txt
+# - zip_sha256: sha256 of the distributed archive (zip/tar.gz)
+# - reviewer: human name or pseudonym
+# - instance_id / model_id: if an LLM instance participated
+# - scope: what was reviewed (e.g., "public-pack+tools+docs")
+# - L_t: claimed audit maturity for this review step (0-7)
+# - sig: optional signature over the above (PGP/QES/etc.)
+
+{"ts":"YYYY-MM-DDTHH:MM:SSZ","fingerprint":"FILL_PUBLIC_PACK_FINGERPRINT","zip_sha256":"FILL_ZIP_SHA256","reviewer":"FILL_NAME_OR_PSEUDONYM","instance_id":"FILL_INSTANCE","model_id":"FILL_MODEL","scope":"review+tests","L_t":5,"notes":"optional","sig":"OPTIONAL"}

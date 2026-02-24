@@ -1,0 +1,25 @@
+{
+  "title": "Echo-Lite",
+  "upload_type": "software",
+  "description": "Echo-Lite is a public-safe protocol + minimal tools for building a tamper-evident record (SHA-256 ledger + fingerprint) while keeping sensitive evidence private.",
+  "creators": [
+    {
+      "name": "Łyczak, Marcin",
+      "orcid": "0000-0001-6795-1749",
+      "affiliation": "Warsaw University of Technology",
+      "type": "ProjectMember"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "audit trail",
+    "tamper-evident log",
+    "provenance",
+    "reproducibility",
+    "sha256",
+    "jsonl"
+  ],
+  "version": "0.2.4",
+  "language": "eng"
+}

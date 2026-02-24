@@ -57,7 +57,7 @@ Optional (private-only):
 This repo ships a helper:
 
 ```bash
-python3 tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
+python3 tools/tools/echo_stack.py make --in transcript.txt --out stacks --name demo --no-raw
 ```
 
 You are expected to **manually review** redaction results before publishing.
